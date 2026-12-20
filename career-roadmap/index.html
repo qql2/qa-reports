@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>职业路线与 job-search 进展 · 2026-12-20</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#16181d; --ink2:#5a6070; --ink3:#8b91a0;
+    --line:#e6e8ee; --accent:#2f6df6; --accent-soft:#eaf1ff;
+    --good:#128a5a; --good-soft:#e6f6ef; --warn:#b7791f; --warn-soft:#fdf4e3;
+    --bad:#c0392b; --bad-soft:#fdecea;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.62;font-size:15px;letter-spacing:.01em;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:22px 16px 56px;}
+  header.hero{
+    background:linear-gradient(150deg,#1f2533 0%,#2b3550 55%,#31436b 100%);
+    color:#fff;border-radius:18px;padding:22px 20px 20px;margin-bottom:16px;
+  }
+  header.hero .kicker{font-size:12px;letter-spacing:.16em;color:#9fb3d9;text-transform:uppercase;}
+  header.hero h1{margin:8px 0 6px;font-size:23px;line-height:1.32;font-weight:700;}
+  header.hero p{margin:0;font-size:13px;color:#c3cde2;}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#dfe7f6;
+    padding:4px 10px;border-radius:999px;font-size:12px;}
+  h2{font-size:16px;margin:26px 0 10px;padding-left:10px;border-left:3px solid var(--accent);line-height:1.3;}
+  h2 .sub{font-weight:400;color:var(--ink3);font-size:12px;margin-left:8px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px;}
+  .lead{font-size:14px;color:var(--ink2);margin:0 0 14px;}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:4px;}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 12px;text-align:center;}
+  .kpi .v{font-size:21px;font-weight:700;letter-spacing:-.02em;}
+  .kpi .l{font-size:11.5px;color:var(--ink3);margin-top:3px;line-height:1.35;}
+  .kpi.b .v{color:var(--bad);} .kpi.g .v{color:var(--good);} .kpi.a .v{color:var(--accent);}
+  .lane{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--line);}
+  .lane:first-of-type{border-top:none;padding-top:4px;}
+  .lane .idx{width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;}
+  .lane h3{margin:0 0 4px;font-size:15px;}
+  .lane p{margin:0;font-size:13.5px;color:var(--ink2);}
+  .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:1px;font-weight:600;}
+  .tag.st-run{background:var(--accent-soft);color:var(--accent);}
+  .tag.st-wait{background:var(--warn-soft);color:var(--warn);}
+  .tag.st-idle{background:#eef0f4;color:var(--ink3);}
+  .tag.st-done{background:var(--good-soft);color:var(--good);}
+  .tag.st-gap{background:var(--bad-soft);color:var(--bad);}
+
+  /* bar chart */
+  .bars{display:flex;align-items:flex-end;gap:14px;height:132px;margin:6px 0 4px;padding:0 2px;}
+  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;}
+  .bar-col .num{font-size:12px;font-weight:700;margin-bottom:5px;color:var(--ink2);}
+  .bar{width:100%;max-width:56px;background:linear-gradient(180deg,#5b8ff9,#2f6df6);border-radius:7px 7px 3px 3px;transition:none;}
+  .bar-col .cap{font-size:11.5px;color:var(--ink3);margin-top:7px;}
+
+  /* funnel */
+  .funnel{margin-top:6px;}
+  .frow{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+  .frow .fl{width:56px;font-size:12.5px;color:var(--ink2);flex:none;text-align:right;}
+  .frow .fb{height:26px;border-radius:6px;background:linear-gradient(90deg,#2f6df6,#7aa5ff);flex:none;min-width:4px;}
+  .frow .fv{font-size:12.5px;font-weight:700;color:var(--ink);}
+  .frow .fr{font-size:11.5px;color:var(--ink3);}
+  .frow.last .fb{background:linear-gradient(90deg,#c0392b,#e07a6d);}
+
+  /* competition */
+  .comp{margin-top:4px;}
+  .crow{display:grid;grid-template-columns:92px 1fr 52px;align-items:center;gap:10px;margin-bottom:8px;font-size:12.5px;}
+  .ctrack{background:#eef1f6;border-radius:5px;height:16px;overflow:hidden;}
+  .cfill{height:100%;border-radius:5px;background:#9fb0cc;}
+  .cfill.best{background:linear-gradient(90deg,#128a5a,#43b581);}
+  .cfill.worst{background:linear-gradient(90deg,#c0392b,#e07a6d);}
+  .cnum{text-align:right;font-weight:700;color:var(--ink2);}
+
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{font-size:11.5px;color:var(--ink3);font-weight:600;background:#fafbfd;}
+  tr:last-child td{border-bottom:none;}
+  td.n{white-space:nowrap;font-weight:600;}
+
+  /* timeline */
+  .tl{position:relative;margin:4px 0 0;padding-left:20px;}
+  .tl:before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line);}
+  .tl-item{position:relative;padding:0 0 16px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item:before{content:"";position:absolute;left:-19px;top:6px;width:10px;height:10px;border-radius:50%;
+    background:#fff;border:2px solid var(--accent);}
+  .tl-item.gap:before{border-color:#c9cedb;}
+  .tl-item .d{font-size:11.5px;color:var(--ink3);letter-spacing:.02em;}
+  .tl-item .t{font-size:13.5px;margin-top:1px;}
+  .tl-item.gap .t{color:var(--ink3);}
+
+  ul.check{list-style:none;padding:0;margin:0;}
+  ul.check li{position:relative;padding:7px 0 7px 26px;font-size:13.5px;border-bottom:1px dashed var(--line);}
+  ul.check li:last-child{border-bottom:none;}
+  ul.check li:before{content:"✓";position:absolute;left:2px;top:7px;color:var(--good);font-weight:700;}
+  ul.check li.no:before{content:"!";color:var(--warn);}
+  ul.check li.bad:before{content:"✕";color:var(--bad);}
+
+  .note{background:#fafbfd;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--ink2);}
+  .note b{color:var(--ink);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  footer{margin-top:26px;font-size:11.5px;color:var(--ink3);line-height:1.75;}
+  footer code{background:#eceff5;padding:1px 5px;border-radius:4px;font-size:11px;}
+  @media (max-width:520px){
+    .wrap{padding:14px 12px 48px;}
+    header.hero h1{font-size:20px;}
+    .kpis{grid-template-columns:1fr 1fr;}
+    .kpi:last-child{grid-column:span 2;}
+    .grid2{grid-template-columns:1fr;}
+    .frow .fl{width:44px;font-size:12px;}
+    .crow{grid-template-columns:74px 1fr 44px;font-size:12px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">CAREER ROADMAP · 现状快照</div>
+  <h1>回老家三线并行<br>职业路线 v2 与 job-search 项目进展</h1>
+  <p>结论定于 2026-10-16，仓内最后更新 2026-12-11；本页数据截至 2026-12-20。</p>
+  <div class="hero-meta">
+    <span class="chip">源：qql2/job-search · memory/</span>
+    <span class="chip">权级：你裁定，只读不改</span>
+    <span class="chip">目标函数：未来发展空间</span>
+  </div>
+</header>
+
+<div class="kpis">
+  <div class="kpi b"><div class="v">0</div><div class="l">offer<br>600+ 投递后</div></div>
+  <div class="kpi g"><div class="v">3 : 1</div><div class="l">教师编竞争比<br>全路径最缓</div></div>
+  <div class="kpi a"><div class="v">9 天</div><div class="l">job-search 仓<br>无新提交</div></div>
+</div>
+
+<h2>一、路线结论（v2，2026-10-16）<span class="sub">目标函数从「最快变现」切成「未来发展空间」</span></h2>
+<div class="card">
+  <p class="lead">回老家三线并行，四轮砍参数后排序始终不变 —— 结构性优势不靠乐观假设撑着。</p>
+
+  <div class="lane">
+    <div class="idx">1</div>
+    <div>
+      <h3>Dactyl 接龙副业 · 主攻<span class="tag st-wait">待实测</span></h3>
+      <p>高客单 DIY 方向，入场序为 Dactyl &gt; 限量设计件 &gt; 鼠标轻量化；验证终点是闲鱼接龙满 30 单。当前缺口：接龙帖是否有人预订，尚未取得一手证据。</p>
+    </div>
+  </div>
+
+  <div class="lane">
+    <div class="idx">2</div>
+    <div>
+      <h3>教师编备考 · 明年 5 月广西 D 类统考<span class="tag st-run">调研已完成</span></h3>
+      <p>有信息技术教师资格证；四路径已摸清，统考城区岗实名编竞争比 3:1。缺口：考编线尚未参数化进 life-optimizer 求解器，2027-03 报名期提醒未建。</p>
+    </div>
+  </div>
+
+  <div class="lane">
+    <div class="idx">3</div>
+    <div>
+      <h3>前端接单 · 维持手艺，不当主路径<span class="tag st-wait">待实测</span></h3>
+      <p>v1 已判死「前端当主路径」，v2 沿用。缺口：接单平台挂一周看有没有人问，这一步只有你能做。</p>
+    </div>
+  </div>
+
+  <div class="lane">
+    <div class="idx">×</div>
+    <div>
+      <h3>不做的：进厂<span class="tag st-idle">已排除</span></h3>
+      <p>厂工 12 小时两班倒与你的腰、膝、肩禁忌直接冲突；B 站实声与职业榜单双向印证。</p>
+    </div>
+  </div>
+
+  <div class="lane">
+    <div class="idx">◎</div>
+    <div>
+      <h3>断流保险：众包骑手<span class="tag st-idle">备用</span></h3>
+      <p>时间自由，月 4900–6000。兜底组合 = 众包 + 20K 现金 + 老家 920/月，够 21 个月跑道；现金跌破 12K 就切回 cash_strap 模式。</p>
+    </div>
+  </div>
+</div>
+
+<h2>二、指数演进：砍四轮，排序不动<span class="sub">每轮砍参数看排序稳不稳</span></h2>
+<div class="card">
+  <div class="bars">
+    <div class="bar-col"><div class="num">640K</div><div class="bar" style="height:132px"></div><div class="cap">首轮</div></div>
+    <div class="bar-col"><div class="num">539K</div><div class="bar" style="height:111px"></div><div class="cap">二轮</div></div>
+    <div class="bar-col"><div class="num">497K</div><div class="bar" style="height:102px"></div><div class="cap">三轮</div></div>
+    <div class="bar-col"><div class="num">415K</div><div class="bar" style="height:86px"></div><div class="cap">四轮</div></div>
+  </div>
+  <p class="note" style="margin-top:12px">四轮排序均为：<b>老家三线 &gt; 上海打工修复 &gt; 考编主力 &gt; 副业主力 &gt; 厂工打底</b>。绝对值掉 35%，<b>排序一次没翻</b>，这是结构性结论唯一站得住的证明方式。</p>
+</div>
+
+<h2>三、求职漏斗：卡在面试，不是能力<span class="sub">数据时点 2026-10-14，此后未再更新</span></h2>
+<div class="card">
+  <div class="funnel">
+    <div class="frow"><div class="fl">投递</div><div class="fb" style="width:100%"></div><div class="fv">600+</div></div>
+    <div class="frow"><div class="fl">初筛</div><div class="fb" style="width:38%"></div><div class="fv">22 <span class="fr">（3.7%）</span></div></div>
+    <div class="frow"><div class="fl">面试</div><div class="fb" style="width:9%"></div><div class="fv">1 <span class="fr">（4.5%）</span></div></div>
+    <div class="frow last"><div class="fl">offer</div><div class="fb" style="width:3%"></div><div class="fv">0</div></div>
+  </div>
+  <p class="note" style="margin-top:14px">
+    <b>异常环节定位在面试转化：1/22，正常区间是 2–5 家。</b><br>
+    22 家初筛放行说明技能有市场回应，被否掉的是工艺 —— 投递匹配度与 gap 叙事，不是能力。<br>
+    贝叶斯级联（Beta 后验 × 2 万次蒙特卡洛）：<b>P12 中位 11.4%</b>，P5–P75 区间 1%–22.8%。这组数据把前端（上海）的期望现金从 8247 打到 1446，排名第 1 → 第 232，是 v1 判死前端的直接依据。
+  </p>
+</div>
+
+<h2>四、考编为什么被升为主攻候选<span class="sub">竞争比横向对比（2026-10-29 自采 L1）</span></h2>
+<div class="card">
+  <div class="comp">
+    <div class="crow"><div>桂平教师编</div><div class="ctrack"><div class="cfill best" style="width:4%"></div></div><div class="cnum">3 : 1</div></div>
+    <div class="crow"><div>前端求职</div><div class="ctrack"><div class="cfill" style="width:36%"></div></div><div class="cnum">27 : 1</div></div>
+    <div class="crow"><div>贵港市区</div><div class="ctrack"><div class="cfill worst" style="width:100%"></div></div><div class="cnum">76 : 1</div></div>
+  </div>
+  <table style="margin-top:12px">
+    <tr><th>路径</th><th>关键事实</th><th>门槛</th></tr>
+    <tr><td class="n">① 全市统考·城区岗</td><td>实名编，服务期 3 年；200 分制，总成绩 = 笔试×0.4 + 面试×0.6</td><td>摸底锚 82.8%：≥160 有竞争力，&lt;140 需系统学 300–400h</td></tr>
+    <tr><td class="n">② 高校现场签约</td><td>急需紧缺岗位，近三届未就业毕业生可走</td><td>窗口 2028 截止；信息技术近年多投乡镇 = 折价</td></tr>
+    <tr><td class="n">③ 城区选调</td><td>2024/2025 调入 127/147、105/145，缺口 27.6%</td><td>需先在编，约 5 年解锁</td></tr>
+    <tr><td class="n">④ 民办直招</td><td>信息技术岗年薪 5–10 万，立刻能进城区</td><td>无编、无门槛</td></tr>
+  </table>
+  <p class="note" style="margin-top:12px">结构发现：<b>④ + ① 三段式</b> —— 民办养考编（月薪 4167–8333 覆盖老家 burn 920）→ 上岸转编 → 满 5 年选调升级。代价是民办全职会挤掉每天约 2.5 小时备考时间，<b>这一条待你实测</b>。</p>
+</div>
+
+<h2>五、job-search 项目进展<span class="sub">仓内 13 次提交，最后一次 2026-12-11</span></h2>
+<div class="card">
+  <div class="tl">
+    <div class="tl-item">
+      <div class="d">2026-12-10</div>
+      <div class="t">从 light-code 的「个人简历」分支迁入，32 个文件按 git blob sha 校验字节级一致，原分支改名归档并留 tag 快照。</div>
+    </div>
+    <div class="tl-item">
+      <div class="d">2026-12-10</div>
+      <div class="t">母版升到 v18.2，补 Condense 自建 LLM 接入层素材；同时产出 7 个目标岗位定制件。</div>
+    </div>
+    <div class="tl-item">
+      <div class="d">2026-12-11</div>
+      <div class="t">求职记忆五文件迁入 <code>memory/</code>（路线、漏斗、职业数据、履历事实、考编），外包岗识别规则同步迁入，README 加目录说明。</div>
+    </div>
+    <div class="tl-item">
+      <div class="d">2026-12-11</div>
+      <div class="t">6 份按岗位的单页定稿落到 <code>resume/final/</code>（HTML 源 + PDF）。</div>
+    </div>
+    <div class="tl-item">
+      <div class="d">2026-12-11</div>
+      <div class="t">简历内容红线成型共七条，并按红线重排 01–06：内部代号清零、项目名改白话、每个项目写明「我负责哪块」、个人项目只留完整件、公司岗位名统一背调口径、公司名更正为工商注册名。</div>
+    </div>
+    <div class="tl-item gap">
+      <div class="d">2026-12-12 → 12-20（9 天）</div>
+      <div class="t">仓内无新提交，无 issue、无 release、无新分支。简历生产线已建成，但没有任何「投递 → 反馈」的新数据回流。</div>
+    </div>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="card" style="margin-bottom:0">
+    <h2 style="margin-top:0;font-size:14px">已完成</h2>
+    <ul class="check">
+      <li>简历母版 v18.2（素材全集）</li>
+      <li>6 份岗位单页定稿 + PDF</li>
+      <li>9 篇项目深挖（源码校准版）</li>
+      <li>面试冲刺 00–03 四件套</li>
+      <li>8 个月周报原始证据（xlsx）</li>
+      <li>七条简历内容红线</li>
+      <li>路线结论 v2 + 漏斗实测入仓</li>
+    </ul>
+  </div>
+  <div class="card" style="margin-bottom:0">
+    <h2 style="margin-top:0;font-size:14px">缺口与待办</h2>
+    <ul class="check">
+      <li class="bad">三个待实测未知数全未启动</li>
+      <li class="no">考编线未参数化进求解器</li>
+      <li class="no">2027-03 报名期提醒未建</li>
+      <li class="no">gap 叙事重写 + 精准投 50 份 A/B 未跑</li>
+      <li class="no">简历 3 处量化缺口（平台体量/规则条数/AI 效果）</li>
+      <li>漏斗数据停在 10-14，之后无新样本</li>
+    </ul>
+  </div>
+</div>
+
+<h2>六、一句话结论</h2>
+<div class="card">
+  <p class="lead" style="margin-bottom:8px">模型侧能算的已经算完了：路线、指数、漏斗、考编竞争比都已收敛，<b>可验区已经清空</b>。</p>
+  <p class="lead" style="margin-bottom:0">剩下三件事只有你的手能生产 —— 接单平台挂一周、闲鱼 Dactyl 接龙帖、50 份精准投递。9 天没有任何新数据回流，说明当前真正的瓶颈不是方案，是<b>验证动作没有开始</b>。</p>
+</div>
+
+<footer>
+  数据来源：私有仓 <code>qql2/job-search</code> 的 <code>memory/career-decision.md</code>（2026-10-16）、<code>memory/job-funnel.md</code>（2026-10-14）、<code>memory/teacher-exam.md</code>（2026-10-29）、<code>README.md</code> 与提交历史；<code>qql2/agent-data</code> 的 <code>40-knowledge/project-index.md</code>。<br>
+  本页为脱敏版，未包含联系方式、真实公司名与在职材料。原文以仓内为准。
+</footer>
+
+</div>
+</body>
+</html>
