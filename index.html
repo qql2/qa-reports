@@ -93,6 +93,14 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
 .pane .shots img,.scene>.shots img{cursor:zoom-in}
 img.zoom{position:fixed;left:0;top:0;width:100vw;height:100vh;object-fit:contain;background:rgba(5,8,12,.96);z-index:999;cursor:zoom-out;border-radius:0}
 body.lock{overflow:hidden}
+/* ---- tabs ---- */
+.tabs{position:sticky;top:0;z-index:60;display:flex;gap:6px;overflow-x:auto;padding:10px 0 11px;margin:0 0 4px;background:rgba(13,17,23,.96);border-bottom:1px solid var(--line)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--dim);font-size:12.5px;font-weight:600;line-height:1;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--bluebg);border-color:#1f4a75;color:var(--blue)}
+.panel{display:none}
+.panel.on{display:block}
+.panel>h2:first-child{margin-top:20px}
 </style>
 </head>
 <body>
@@ -348,6 +356,43 @@ document.addEventListener('click',function(e){
     document.body.classList.toggle('lock');
   }
 });
+</script>
+<script>
+(function(){
+  var wrap=document.querySelector('.wrap');
+  var groups=[['OVERVIEW','总览'],['SCENE 01','场景01 · 工具循环'],['SCENE 02','场景02 · 中断恢复'],['SCENE 03','场景03 · 重复调用'],['SCENE 04','场景04 · 空回复'],['SCENE 05','场景05 · 基线'],['FIXES','修复与验收']];
+  function key(t){
+    for(var i=0;i<groups.length;i++){ if(t.indexOf(groups[i][0])>=0) return i; }
+    if(t.indexOf('TESTS')>=0||t.indexOf('RISKS')>=0) return 6;
+    return -1;
+  }
+  var nav=document.createElement('nav'); nav.className='tabs';
+  var btns=[], panels=[];
+  groups.forEach(function(g,i){
+    var b=document.createElement('button'); b.className='tab'; b.type='button'; b.textContent=g[1];
+    b.onclick=function(){ show(i); }; nav.appendChild(b); btns.push(b);
+    var p=document.createElement('div'); p.className='panel'; panels.push(p);
+  });
+  var header=wrap.querySelector('header');
+  var kids=Array.prototype.slice.call(wrap.children);
+  var cur=-1;
+  kids.forEach(function(el){
+    if(el===header) return;
+    if(el.tagName==='H2'){ cur=key(el.textContent); }
+    if(cur<0){ if(el.tagName==='FOOTER'){ panels[6].appendChild(el); } return; }
+    panels[cur].appendChild(el);
+  });
+  wrap.insertBefore(nav, header.nextSibling);
+  panels.forEach(function(p){ wrap.appendChild(p); });
+  function show(i){
+    btns.forEach(function(b,j){ b.className='tab'+(i===j?' on':''); });
+    panels.forEach(function(p,j){ p.className='panel'+(i===j?' on':''); });
+    window.scrollTo(0,0);
+    if(history.replaceState){ history.replaceState(null,'','#tab'+i); }
+  }
+  var m=(location.hash||'').match(/tab(\d+)/);
+  show(m&&btns[+m[1]]?+m[1]:0);
+})();
 </script>
 </body>
 </html>
